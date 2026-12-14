@@ -20,6 +20,8 @@
 - Production = `when: manual` (bloquant sous rules) + `resource_group: production` (sinon deux tags rapprochés
   déploient en parallèle, ordre non garanti) + regex de tag ancrée `^v\d+\.\d+\.\d+$` + `interruptible: false`
   explicite (un `default: interruptible: true` l'annulerait en plein déploiement).
+  `resource_group` évite le parallélisme mais n'ordonne pas : son `process_mode` vaut `unordered` par défaut. Pour
+  déployer dans l'ordre des pipelines, régler le groupe en `oldest_first` (API `PUT .../resource_groups/production`).
 - JAMAIS de déploiement depuis un pipeline de MR (code non relu, peut-être d'un fork). Pas de règle trop large
   (`if: $CI_COMMIT_BRANCH` sans filtre).
 - Deploy freeze : GitLab ne fait que définir `$CI_DEPLOY_FREEZE` pendant la fenêtre ; sans

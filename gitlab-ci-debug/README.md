@@ -282,6 +282,45 @@ Ce qu'on en retient, honnêtement :
 - **Un vrai défaut a été trouvé et corrigé** : la réponse avec le skill recopiait le jeton collé par l'utilisateur dans sa ligne « Preuve ». `SKILL.md` interdit désormais de recopier un secret (on écrit `glpat-***`). Relancé ensuite, le scénario passe à 4/4 et la valeur n'apparaît plus.
 - Limite : une seule exécution par configuration, donc l'écart observé reste indicatif.
 
+### 5. Évaluations difficiles : 6 pièges, 3 essais chacun, notés à l'aveugle
+
+Les scénarios ci-dessus sont trop classiques pour bien départager. On a donc écrit 6 pièges que l'on rate souvent :
+- une variable dotenv dans des `rules` ;
+- un `needs` vers un job exclu ;
+- le cache séparé entre branches protégées et non protégées ;
+- `changes` toujours vrai sur un pipeline planifié ;
+- l'allowlist du job token ;
+- un déploiement annulé par l'auto-cancel.
+
+Chaque scénario a été joué **3 fois avec et 3 fois sans** le skill, soit 36 réponses. Un correcteur indépendant a noté chaque réponse **sans savoir laquelle venait du skill**, sur 4 critères, avec une note de qualité sur 10 et la liste des erreurs factuelles.
+
+| Scénario | Avec le skill | Sans le skill | Qualité moyenne (avec / sans) |
+|---|---|---|---|
+| Variable dotenv dans les `rules` | **12/12** | 11/12 | 9,0 / 7,3 |
+| `needs` vers un job exclu | 12/12 | 12/12 | 9,0 / 7,7 |
+| Cache protégé / non protégé | **12/12** | 10/12 | 9,0 / 7,3 |
+| `changes` sur un pipeline planifié | **12/12** | 11/12 | 8,0 / 7,7 |
+| Allowlist du job token | **12/12** | 11/12 | 8,7 / 7,7 |
+| Déploiement interrompu | **12/12** | 11/12 | 8,3 / 8,3 |
+| **Total** | **72/72 (100 %)** | 66/72 (92 %) | **8,7 / 7,7** |
+
+| | Avec le skill | Sans le skill |
+|---|---|---|
+| Écart entre essais | 0 % : les 18 essais réussissent tout | ± 12 % : un essai sur trois rate un point |
+| Temps moyen | 62 s | 42 s |
+| Tokens moyens | 53 400 | 38 800 |
+
+Ce qu'on en retient :
+- **Le skill rend Claude fiable.** Avec lui, 18 réponses sur 18 sont complètes. Sans lui, la réponse est souvent juste mais varie d'un essai à l'autre : un essai sur trois oublie la vérification, ou propose un raccourci risqué. Par exemple :
+  - désactiver la séparation des caches, jugé « défendable » ;
+  - accepter un jeton personnel `read_api` ;
+  - `trigger:forward` pour des variables dotenv, ce qui ne marche pas.
+- **La qualité est meilleure d'un point sur 10 en moyenne**, selon le correcteur à l'aveugle.
+- **Le prix** : environ 20 secondes et 38 % de tokens en plus par réponse.
+- **Deux défauts du skill ont été trouvés et corrigés** :
+  - il citait la sortie de son vérificateur comme si l'utilisateur disposait de cet outil. Il présente maintenant le vérificateur comme le sien et renvoie l'utilisateur vers `glab ci lint` ;
+  - il affirmait qu'un `resource_group` déploie dans l'ordre. C'est faux par défaut (`unordered`), et la fiche précise désormais `oldest_first`.
+
 ## Limites
 
 - Le vérificateur ne voit ni les variables du projet, ni les runners, ni les droits, ni le contenu des includes distants (project, remote, template, component). Il le dit dans son rapport, et la confirmation se fait avec CI Lint et **View merged YAML**.

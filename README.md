@@ -8,7 +8,7 @@
 ![Claude Code](https://img.shields.io/badge/Claude_Code-skill-D97757?logo=anthropic&logoColor=white)
 ![Règles](https://img.shields.io/badge/règles_statiques-135-FC6D26)
 ![Tests](https://img.shields.io/badge/tests-28%2F28-3FB950)
-![Évals](https://img.shields.io/badge/évals-25%2F25-3FB950)
+![Évals](https://img.shields.io/badge/évals_difficiles-72%2F72-3FB950)
 ![Langue](https://img.shields.io/badge/langue-français-0055A4)
 
 </div>
@@ -21,6 +21,7 @@
 |---|---|---|
 | [**Comment ça marche**](demo/video/gitlab-ci-debug-comment-ca-marche.mp4) | 1 min 48 | Ce que contient le skill, quand il se déclenche, la chaîne en 4 étapes, l'arbre de décision, les 3 modes, les scripts, les garde-fous |
 | [**Démo : pipeline refusé**](demo/video/demo-gitlab-ci-debug.mp4) | 1 min 34 | Sur gitlab.com : pipeline rouge sans job → diagnostic par CI Lint → correctif → pipeline vert avec son pipeline enfant |
+| [**Présentation (format LinkedIn)**](demo/video/linkedin-skills-devops.mp4) | 1 min 10 | Les 4 skills Kubernetes et GitLab CI, leur méthode, leurs garde-fous, les démos réelles et les résultats mesurés |
 | [**Démo : job bloqué**](demo/video/demo-gitlab-lab11-pending.mp4) | 1 min 10 | Sur gitlab.com : aucun pipeline (workflow), puis job `pending` (tag de runner) → corrigés dans l'ordre → vert |
 
 ## 💡 Ce qu'il fait
@@ -67,7 +68,7 @@ un token apparaît dans le log du job release
 - **28/28** tests de non-régression, **135/135** règles couvertes (`python3 gitlab-ci-debug/tests/run_tests.py`).
 - **38 branches** de labs GitLab CI analysées : toutes les pannes prévues ont été détectées, et aucune erreur n'a été inventée sur les 19 solutions.
 - **En vrai sur gitlab.com**, les 4 étapes de la chaîne : pipeline refusé, aucun pipeline, job `pending`, échec de script, cache inefficace.
-- **Évaluations avec et sans le skill** sur 6 scénarios : 25/25 avec le skill contre 23/25 sans. [Détail et analyse honnête](gitlab-ci-debug/README.md#4-évaluations-de-comportement--avec-et-sans-le-skill-evals).
+- **Évaluations avec et sans le skill** : 6 scénarios classiques (25/25 contre 23/25), puis **6 pièges difficiles joués 3 fois et notés à l'aveugle : 72/72 (100 %) contre 66/72 (92 %)**, qualité 8,7/10 contre 7,7/10. [Détail et analyse honnête](gitlab-ci-debug/README.md#5-évaluations-difficiles--6-pièges-3-essais-chacun-notés-à-laveugle).
 
 ## 🙏 Sources
 

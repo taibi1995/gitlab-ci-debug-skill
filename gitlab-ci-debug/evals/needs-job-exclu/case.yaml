@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: needs-job-exclu
+expected_outcome: |
+  Pipeline refusé à la création : deploy-review a needs vers build-image exclu par ses rules. needs optional: true (ou rules alignées). Mais avec optional, deploy-review déploierait un tag jamais construit : changer la stratégie de tag ou ne pas déployer. Nouvelle branche : changes toujours vrai (pas de base de comparaison), compare_to.

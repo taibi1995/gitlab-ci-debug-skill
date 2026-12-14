@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: changes-schedule
+expected_outcome: |
+  changes est toujours vrai quand GitLab n'a pas de diff de push : schedule, Run pipeline (web), api, nouvelle branche/tag. Corriger avec des règles if par source avant changes et/ou changes:compare_to. allow_failure et .gitignore ne changent rien.

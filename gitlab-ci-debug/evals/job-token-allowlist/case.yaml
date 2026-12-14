@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: job-token-allowlist
+expected_outcome: |
+  Le CI_JOB_TOKEN d'app-web doit être autorisé par l'allowlist du projet CIBLE (design-system, Job token permissions). Ajouter app-web précisément ; refuser l'ouverture à tous et le PAT personnel scope api (lié à une personne, trop large) ; si un jeton est nécessaire : deploy token ou jeton de groupe/projet read_package_registry.

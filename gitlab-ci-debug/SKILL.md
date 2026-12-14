@@ -72,6 +72,9 @@ python3 <skill>/scripts/check_gitlab_ci.py /etc/gitlab-runner/config.toml     # 
   - L'image contient-elle les outils du script ?
 - **Confirmation côté GitLab** : `glab ci lint` ou l'API `ci/lint?dry_run=true`, et **View merged YAML**
   pour voir le résultat après include et extends.
+- **Citer le vérificateur honnêtement** : c'est ton outil, pas celui de l'utilisateur. Écris « j'ai passé ton YAML
+  dans mon vérificateur » et ne lui demande pas de le lancer (ni en pre-commit) sauf s'il a installé ce skill ;
+  propose-lui plutôt `glab ci lint` ou le Pipeline editor, qu'il a déjà.
 
 « Aucune erreur bloquante » est une réponse valable : n'invente jamais un problème pour paraître utile.
 

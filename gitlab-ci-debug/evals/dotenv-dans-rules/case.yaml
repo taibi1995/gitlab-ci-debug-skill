@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: dotenv-dans-rules
+expected_outcome: |
+  Explique que les rules sont évaluées à la création du pipeline, avant tout job : une variable dotenv n'existe pas à ce moment, la règle est toujours fausse et la syntaxe n'y est pour rien. Propose de décider dans le script (job toujours créé, sortie anticipée) ou un pipeline enfant généré par detect. Ne prétend pas qu'un réglage rend la variable visible aux rules.

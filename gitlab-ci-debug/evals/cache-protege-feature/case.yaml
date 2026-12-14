@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cache-protege-feature
+expected_outcome: |
+  GitLab sépare les caches des refs protégées et non protégées (suffixes -protected / -non_protected) : le cache de main est npm-main-protected, illisible depuis une feature branch. C'est une protection contre l'empoisonnement du cache ; désactiver « Use separate caches for protected branches » est un risque. Solution sûre : clé basée sur package-lock.json partagée entre feature branches.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: deploy-interrompu
+expected_outcome: |
+  deploy-prod hérite d'interruptible: true depuis default ; l'auto-cancel l'a tué. Mettre interruptible: false sur deploy-prod plutôt que désactiver l'auto-cancel partout ; ajouter resource_group: production ; remédiation immédiate : vérifier la version en place et finir ou revenir en arrière.
